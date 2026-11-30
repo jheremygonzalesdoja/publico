@@ -1,18 +1,21 @@
 package quizz;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class GestorPreguntas {
 
-    public void cargarPreguntas(String enumciado){
+    public void cargarPreguntas(){
 
-        final Pregunta pregunta1 = new Pregunta("2+2", "mate",1);
 
     }
 
-    private void agregarPregunta(Scanner sc){
+    private void agregarPregunta(Scanner sc,Pregunta agregar){
 
-        //
+    }
+
+    public void buscarPorCategoria(){
 
     }
 }

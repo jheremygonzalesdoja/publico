@@ -8,14 +8,14 @@ public class Main {
 
         Scanner sc = new Scanner(System.in);
 
-        Jugador jugador = new Jugador("leo", 0,0,0);
-        //Pregunta pregunta = new Pregunta("facil");
+        Jugador jugador = new Jugador();
 
-        jugador.sumarPuntos(sc);
+//        jugador.registrarPartida();
+//        jugador.mostratInformacion();
 
-        System.out.println(jugador.getPuntuacionTotal());
-        //System.out.println(pregunta.getDificultad());
 
+        jugador.sumarPuntos();
+//        jugador.mostratInformacion();
 
     }
 }

@@ -1,5 +1,9 @@
 package quizz;
 
+import com.sun.nio.sctp.PeerAddressChangeNotification;
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Jugador {
@@ -10,6 +14,10 @@ public class Jugador {
     private int partidasGanadas;
 
     //constructores
+
+    public Jugador(){
+
+    }
 
     public Jugador(String nombre, int puntuacionTotal,
                    int partidasJugadas, int partidasGanadas){
@@ -27,8 +35,9 @@ public class Jugador {
         return nombre;
     }
 
-    public void setNombre(String nombre) {
+    public String setNombre(String nombre) {
         this.nombre = nombre;
+        return nombre;
     }
 
     public int getPuntuacionTotal() {
@@ -55,44 +64,55 @@ public class Jugador {
         this.partidasGanadas = partidasGanadas;
     }
 
-    public Pregunta sumarPuntos(Scanner sc){
+    public void sumarPuntos(){
 
-        // dificultad y respuesta correcta
+        List<Jugador> puntos = registrarPartida();
 
-        System.out.print("Introduce Dificultad = ");
-        Pregunta dificultad = new Pregunta(sc.nextLine());
-        Pregunta respuestCorrecta = new Pregunta(sc.nextInt());
+        for (Jugador pt : puntos){
+
+            Pregunta pregunta = new Pregunta();
 
 
+            List<Pregunta> pb = pregunta.mostrarPretunga();
 
-        String aux = dificultad.getDificultad();
+            for (Pregunta di : pb) {
+                if (di.getDificultad().equals("facil")) { //true
+                    System.out.println("se ejecuta");
 
-        if (aux.equals("facil")){
-            if (respuestCorrecta)
-            puntuacionTotal += 10;
-        }else if (aux.equals("medio")){
-            puntuacionTotal += 20;
-        }else if (aux.equals("dificil")){
-            puntuacionTotal += 20;
+                    pt.setPuntuacionTotal(10);
+               ;
+                }
+            }
         }
 
-        return dificultad;
-    }
-
-    private void registrarPartida(Scanner sc){
-
-        System.out.println("Introduce tu nombre");
-        nombre = sc.nextLine();
-
+        mostratInformacion();
 
     }
 
-    private void mostratInformacion(){
+    public List<Jugador> registrarPartida(){
 
-        System.out.println("nombre = " + nombre);
-        System.out.println("puntuacionTotal = " + puntuacionTotal);
+        List<Jugador> jugadores = new ArrayList<>();
 
-        //los otros
+        jugadores.add(new Jugador("leo",0,0,0));
+        jugadores.add(new Jugador("juan",0,0,0));
+
+        return jugadores;
+    }
+
+    public void mostratInformacion(){
+
+        List<Jugador> jugadores = registrarPartida();
+
+
+        for (Jugador pb: jugadores){
+            System.out.println(pb.getNombre());
+            System.out.println("puntuacionTotal = " + pb.getPuntuacionTotal());
+            System.out.println("partidasJugadas = " + pb.getPartidasJugadas());
+            System.out.println("partidasGanadas = " + pb.getPartidasGanadas());
+        }
+
+
+
     }
 
 

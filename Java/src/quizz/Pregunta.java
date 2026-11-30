@@ -1,5 +1,7 @@
 package quizz;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Pregunta {
@@ -11,23 +13,19 @@ public class Pregunta {
     private String dificultad;
     private String pista;
 
-    //constructor vacio
-    public Pregunta(String dificultad){
-        this.dificultad = dificultad;
+    public Pregunta(){
 
     }
 
-    public Pregunta(int respuestaCorrecta){
-        this.respuestaCorrecta = respuestaCorrecta;
-    }
 
-    public Pregunta(String enunciado, String categoria, int respuestaCorrecta) {
-
+    public Pregunta(String enunciado, String[] respuestas,
+                    int respuestaCorrecta, String dificultad, String categoria, String pista) {
         this.enunciado = enunciado;
-        this.categoria = categoria;
+        this.respuestas = respuestas;
         this.respuestaCorrecta = respuestaCorrecta;
-
-
+        this.dificultad = dificultad;
+        this.categoria = categoria;
+        this.pista = pista;
     }
 
     public String getEnunciado() {
@@ -94,9 +92,14 @@ public class Pregunta {
 
     }
 
-    private void mostrarPretunga(){
+    public List<Pregunta> mostrarPretunga(){
 
-        System.out.println("enunciado = " + enunciado);
+        List<Pregunta> preguntas = new ArrayList<>();
+
+        preguntas.add(new Pregunta("2+2", new String[]{"1","4","10","0"}, 1,
+                "facil","mate","<5"));
+
+        return preguntas;
     }
 
     private void mostrarPista(){
