@@ -12,9 +12,9 @@ public class Biblioteca {
 
     public Biblioteca(){
 
-        libro1 = new Libro("El Quijote", "Miguel de Cervantes", 1605);
-        libro2 = new Libro("Rimas y leyendas", "Gustavo Adolfo Bécquer", 1871);
-        libro3 = new Libro("La sombra del viento", "Carlos Ruiz Zafón", 2001);
+        libro1 = new Libro("1", "Miguel de Cervantes", 1605);
+        libro2 = new Libro("2", "Gustavo Adolfo Bécquer", 1871);
+        libro3 = new Libro("3", "Carlos Ruiz Zafón", 2001);
         socio = new Socio("Laura Pérez", 1);
 
     }
@@ -23,10 +23,12 @@ public class Biblioteca {
 
         if (libro1.getTitulo().equalsIgnoreCase(titulo)){
             return libro1;
-        }if (libro2.getTitulo().equalsIgnoreCase(titulo)){
+        }
+        if (libro2.getTitulo().equalsIgnoreCase(titulo)){
             return libro2;
-        }if (libro3.getTitulo().equalsIgnoreCase(titulo)){
-
+        }
+        if (libro3.getTitulo().equalsIgnoreCase(titulo)){
+            return libro3;
         }
 
         return null;
@@ -99,7 +101,51 @@ public class Biblioteca {
         return disponibles;
     }
 
-    public void mostarSocio(){
+    public void mostrarSocio(){
+
         System.out.println(socio);
     }
+
+
+    public void simularMultas(Scanner sc) {
+        System.out.print("Días de retraso: ");
+        int dias = sc.nextInt();
+        System.out.print("Multa diaria: ");
+        double multaDiaria = sc.nextDouble();
+        sc.nextLine();
+
+        if (dias < 0 || multaDiaria < 0) {
+            System.out.println("Los valores no pueden ser negativos.");
+            return;
+        }
+
+        double multaTotal = 0;
+        for (int dia = 1; dia <= dias; dia++) {
+            multaTotal += multaDiaria;
+            System.out.println("Día " + dia + ": " + multaTotal + " €");
+        }
+        System.out.println("Multa total: " + multaTotal + " €");
+
+        if (multaTotal > 10) {
+            System.out.println("¡Aviso! La multa supera los 10 €.");
+        }
+
+        double pendiente = multaTotal;
+        while (pendiente > 0) {
+            System.out.print("Introduce el pago: ");
+            double pago = sc.nextDouble();
+            sc.nextLine();
+            if (pago <= 0) {
+                System.out.println("El pago debe ser mayor que 0.");
+                continue;
+            }
+            pendiente -= pago;
+            if (pendiente > 0) {
+                System.out.println("Quedan por pagar: " + pendiente + " €");
+            }
+        }
+        System.out.println("Multa saldada.");
+    }
+
+
 }

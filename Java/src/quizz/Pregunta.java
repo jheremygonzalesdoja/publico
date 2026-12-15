@@ -13,18 +13,20 @@ public class Pregunta {
     private String dificultad;
     private String pista;
 
-    public Pregunta(){
+    public Pregunta(String enunciado, String[] respuestas, int respuestaCorrecta,
+                    String categoria, String dificultad, String pista) {
 
-    }
-
-
-    public Pregunta(String enunciado, String[] respuestas,
-                    int respuestaCorrecta, String dificultad, String categoria, String pista) {
+        if (respuestas == null || respuestas.length != 4) {
+            throw new IllegalArgumentException("Cada pregunta necesita exactamente 4 respuestas.");
+        }
+        if (respuestaCorrecta < 1 || respuestaCorrecta > 4) {
+            throw new IllegalArgumentException("La respuesta correcta debe ser un número del 1 al 4.");
+        }
         this.enunciado = enunciado;
-        this.respuestas = respuestas;
+        this.respuestas = respuestas.clone();
         this.respuestaCorrecta = respuestaCorrecta;
-        this.dificultad = dificultad;
         this.categoria = categoria;
+        this.dificultad = dificultad.toUpperCase();
         this.pista = pista;
     }
 
@@ -32,74 +34,60 @@ public class Pregunta {
         return this.enunciado;
     }
 
-    public void setEnunciado(String enunciado) {
-        this.enunciado = enunciado;
-    }
-
-    public String[] getRespuestas() {
-        return respuestas;
-    }
-
-    public void setRespuestas(String[] respuestas) {
-        this.respuestas = respuestas;
-    }
-
     public int getRespuestaCorrecta() {
         return respuestaCorrecta;
-    }
-
-    public void setRespuestaCorrecta(int respuestaCorrecta) {
-        this.respuestaCorrecta = respuestaCorrecta;
     }
 
     public String getCategoria() {
         return categoria;
     }
 
-    public void setCategoria(String categoria) {
-        this.categoria = categoria;
-    }
-
     public String getDificultad() {
         return dificultad;
     }
 
-    public void setDificultad(String dificultad) {
-        this.dificultad = dificultad;
+    public String getTextoRespuestaCorrecta(){
+        return respuestas[respuestaCorrecta -1];
     }
 
-    public String getPista() {
-        return pista;
-    }
-
-    public void setPista(String pista) {
-        this.pista = pista;
-    }
-
-    private void comprobarRespuesta(String[] respuestas, int respuestaCorrecta, Scanner sc) {
-
-        for (int i = 0; i > 1; i++ ){ // solo repite una sola vez
-
-            respuestas[i] = sc.nextLine(); // usuario pone respuesta 2
-            int aux = Integer.parseInt(respuestas[i]); // lo pasamos a un int
-
-            if (aux == respuestaCorrecta){ //aux es igual a repuesta correcta true
-
-               System.out.println("Respuesta correcta" + respuestaCorrecta);
-
-           }
+    public int getPuntosAciertos(){
+        switch (dificultad){
+            case "FACIL" -> {
+                return 10;
+            }
+            case "MEDIA"->{
+                return 20;
+            }
+            case "DIFICIL"->{
+                return 30;
+            }
+            default -> {
+                return 0;
+            }
         }
+   }
+
+    private boolean comprobarRespuesta(int opcion) {
+
+        return opcion == respuestaCorrecta;
 
     }
 
-    public List<Pregunta> mostrarPretunga(){
+    public void mostrarPregunta(){
+        mostrarPregunta(new boolean[4]);
+    }
 
-        List<Pregunta> preguntas = new ArrayList<>();
+    public void mostrarPregunta(boolean[] ocultas){
 
-        preguntas.add(new Pregunta("2+2", new String[]{"1","4","10","0"}, 1,
-                "facil","mate","<5"));
+        System.out.println(enunciado);
+        System.out.println();
 
-        return preguntas;
+        for (int i = 0; i < respuestas.length; i++){
+            if (!ocultas[i]){
+                System.out.println((i + 1) + ". " + respuestas[i]);
+            }
+        }
+        System.out.println();
     }
 
     private void mostrarPista(){

@@ -19,13 +19,12 @@ public class Jugador {
 
     }
 
-    public Jugador(String nombre, int puntuacionTotal,
-                   int partidasJugadas, int partidasGanadas){
+    public Jugador(String nombre){
 
         this.nombre = nombre;
-        this.puntuacionTotal = puntuacionTotal;
-        this.partidasJugadas = partidasJugadas;
-        this.partidasGanadas = partidasGanadas;
+        this.puntuacionTotal = 0;
+        this.partidasJugadas = 0;
+        this.partidasGanadas = 0;
 
     }
 
@@ -44,75 +43,41 @@ public class Jugador {
         return puntuacionTotal;
     }
 
-    public void setPuntuacionTotal(int puntuacionTotal) {
-        this.puntuacionTotal = puntuacionTotal;
-    }
-
     public int getPartidasJugadas() {
         return partidasJugadas;
-    }
-
-    public void setPartidasJugadas(int partidasJugadas) {
-        this.partidasJugadas = partidasJugadas;
     }
 
     public int getPartidasGanadas() {
         return partidasGanadas;
     }
 
-    public void setPartidasGanadas(int partidasGanadas) {
-        this.partidasGanadas = partidasGanadas;
+
+
+
+
+    public void sumarPuntos(int puntos){
+
+      puntuacionTotal += puntos;
+      if (puntuacionTotal < 0){
+          puntuacionTotal = 0;
+      }
+
     }
 
-    public void sumarPuntos(){
+    public void registrarPartida(boolean ganada){
 
-        List<Jugador> puntos = registrarPartida();
-
-        for (Jugador pt : puntos){
-
-            Pregunta pregunta = new Pregunta();
-
-
-            List<Pregunta> pb = pregunta.mostrarPretunga();
-
-            for (Pregunta di : pb) {
-                if (di.getDificultad().equals("facil")) { //true
-                    System.out.println("se ejecuta");
-
-                    pt.setPuntuacionTotal(10);
-               ;
-                }
-            }
+        partidasJugadas++;
+        if (ganada) {
+            partidasGanadas++;
         }
-
-        mostratInformacion();
-
     }
 
-    public List<Jugador> registrarPartida(){
+    public void mostrarInformacion(){
 
-        List<Jugador> jugadores = new ArrayList<>();
-
-        jugadores.add(new Jugador("leo",0,0,0));
-        jugadores.add(new Jugador("juan",0,0,0));
-
-        return jugadores;
-    }
-
-    public void mostratInformacion(){
-
-        List<Jugador> jugadores = registrarPartida();
-
-
-        for (Jugador pb: jugadores){
-            System.out.println(pb.getNombre());
-            System.out.println("puntuacionTotal = " + pb.getPuntuacionTotal());
-            System.out.println("partidasJugadas = " + pb.getPartidasJugadas());
-            System.out.println("partidasGanadas = " + pb.getPartidasGanadas());
-        }
-
-
-
+        System.out.println("Jugador: " + nombre
+                + " | Puntos: " + puntuacionTotal
+                + " | Partidas: " + partidasJugadas
+                + " | Ganadas: " + partidasGanadas);
     }
 
 

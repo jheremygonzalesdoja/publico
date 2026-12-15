@@ -2,6 +2,7 @@ package biblioteca;
 
 public class Libro {
 
+
     private String titulo;
     private String autor;
     private int anioPublicado;
@@ -39,7 +40,7 @@ public class Libro {
         }
         prestado = true;
 
-        return prestado;
+        return true;
     }
 
     public boolean devolver(){

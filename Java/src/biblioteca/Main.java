@@ -10,12 +10,13 @@ public class Main {
     }
 
     public static void appBiblioteca(){
-        boolean salir = false;
+        boolean salir =false ;
         Scanner sc = new Scanner(System.in);
-        while (!salir){
+        Biblioteca biblioteca = new Biblioteca();
+       do {
             int menu = mostrarMenu(sc);
-            salir = opcionesMenu(menu, sc);
-        }
+            salir = opcionesMenu(menu, sc, biblioteca);
+        } while (!salir);
     }
 
     public static int mostrarMenu(Scanner sc){
@@ -30,16 +31,17 @@ public class Main {
                 0. salir
                 """);
 
+        System.out.print("elige una opcion: ");
+
         return Integer.parseInt(sc.nextLine());
     }
 
-    public static boolean opcionesMenu(int menu, Scanner sc){
+    public static boolean opcionesMenu(int menu, Scanner sc,Biblioteca biblioteca){
 
         boolean salir = false;
-        Biblioteca biblioteca = new Biblioteca();
 
         switch (menu){
-            case 0 -> {
+            case 0 ->{
                 System.out.println("Hasta pronto");
                 salir = true;
             }
@@ -55,19 +57,21 @@ public class Main {
                 System.out.println(biblioteca.devolverLibro(tituloDevolver));
             }
             case 4 -> {
-                System.out.println("libros disponibles" +
+                System.out.println("libros disponibles " +
                         biblioteca.contarDisponibles());
             }
             case 5 -> {
-                biblioteca.mostarSocio();
+                biblioteca.mostrarSocio();
             }
+
+
         }
 
         return salir;
     }
 
-    private static void verCatalogo(){
-
-    }
 
 }
+
+
+

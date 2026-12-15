@@ -17,29 +17,18 @@ public class Socio {
         return nombre;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
     public int getNumeroSocio() {
         return numeroSocio;
-    }
-
-    public void setNumeroSocio(int numeroSocio) {
-        this.numeroSocio = numeroSocio;
     }
 
     public int getLibrosPrestados() {
         return librosPrestados;
     }
 
-    public void setLibrosPrestados(int librosPrestados) {
-        this.librosPrestados = librosPrestados;
-    }
 
     public boolean puedePedirPrestado(){
 
-       return librosPrestados > 3;
+       return librosPrestados < 3;
     }
 
     public void registrarPrestamo(){
@@ -58,7 +47,8 @@ public class Socio {
     public String toString(){
        return "nombre: " + nombre +
                " numeroSocio: " + numeroSocio +
-               " liborsPrestados: " + librosPrestados;
+               " liborsPrestados: " + librosPrestados +
+               "/3";
     }
 
 }
